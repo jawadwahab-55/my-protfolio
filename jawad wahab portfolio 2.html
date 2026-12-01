@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jawad Wahab — BS Information Technology student interested in web development, networking and cybersecurity." />
+  <title>Jawad Wahab | IT Student Portfolio</title>
+  <style>
+    :root {
+      --bg: #050b18;
+      --panel: #0b1730;
+      --panel2: #0d1d3a;
+      --line: rgba(123, 169, 255, .16);
+      --text: #edf4ff;
+      --muted: #a4b3cc;
+      --blue: #398bff;
+      --cyan: #61c7ff;
+      --green: #53e6b1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(ellipse at 85% 15%, rgba(22, 91, 190, .18), transparent 35%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(5, 11, 24, .88); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 800; letter-spacing: .2px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue), #1554bd); box-shadow: 0 0 25px #237bff55;
+    }
+    .brand-mark span { font-size: 13px; }
+    .nav-links { display: flex; gap: 27px; align-items: center; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-btn { display: none; background: transparent; border: 1px solid var(--line); color: white; border-radius: 10px; padding: 8px 11px; font-size: 20px; }
+    .hero { padding: 88px 0 76px; min-height: 620px; display: flex; align-items: center; }
+    .hero-card {
+      width: 100%; padding: clamp(27px, 6vw, 65px); border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(135deg, rgba(14, 34, 69, .96), rgba(7, 17, 37, .96));
+      box-shadow: 0 25px 80px rgba(0,0,0,.25); position: relative; overflow: hidden;
+    }
+    .hero-card:after { content: ""; position: absolute; width: 300px; height: 300px; right: -120px; top: -130px; border-radius: 50%; background: #1677ff22; filter: blur(12px); }
+    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: 3px; font-size: 11px; font-weight: 800; }
+    .hello { color: var(--muted); margin-top: 28px; }
+    h1 { font-size: clamp(43px, 8vw, 76px); line-height: 1.12; letter-spacing: -3px; margin: 5px 0 12px; }
+    .gradient { background: linear-gradient(90deg, #f4f8ff, #65b9ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .role { font-size: clamp(17px, 2.5vw, 22px); font-weight: 700; margin-bottom: 18px; }
+    .role span { color: var(--cyan); }
+    .intro { color: var(--muted); max-width: 650px; font-size: 16px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 11px; font-weight: 750; font-size: 13px; transition: .2s; }
+    .btn-primary { background: linear-gradient(135deg, #2785ff, #1764df); box-shadow: 0 9px 25px #1764df44; }
+    .btn-secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .btn:hover { transform: translateY(-3px); }
+    section { padding: 65px 0; }
+    .section-kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: 3px; font-size: 10px; font-weight: 800; }
+    h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin: 8px 0 14px; letter-spacing: -1px; }
+    .section-desc { color: var(--muted); max-width: 650px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .card {
+      border: 1px solid var(--line); background: linear-gradient(145deg, rgba(13,29,58,.92), rgba(8,18,38,.94));
+      border-radius: 19px; padding: 24px; transition: .22s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #398bff66; }
+    .icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: #1c65bd2c; color: #80c7ff; font-size: 19px; margin-bottom: 15px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .chip { color: #c6d9f6; background: #14294b; border: 1px solid #27436b; border-radius: 30px; padding: 5px 11px; font-size: 11px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill { padding: 17px; border-radius: 14px; border: 1px solid var(--line); background: #0a1730; }
+    .skill strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .skill small { color: var(--muted); font-size: 12px; }
+    .timeline { border-left: 2px solid #286bc2; margin: 25px 0 0 8px; padding-left: 25px; }
+    .timeline-item { position: relative; margin-bottom: 25px; }
+    .timeline-item:before { content: ""; position: absolute; left: -32px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px #61c7ff88; }
+    .timeline-item h3 { font-size: 16px; }
+    .timeline-item .meta { color: var(--cyan); font-size: 12px; margin: 3px 0 5px; }
+    .timeline-item p { color: var(--muted); font-size: 14px; }
+    .contact-card { text-align: center; padding: 40px 25px; background: linear-gradient(135deg, #102b55, #0a1730); border: 1px solid var(--line); border-radius: 22px; }
+    .contact-card p { color: var(--muted); max-width: 570px; margin: 0 auto 20px; }
+    .contact-note { color: #8ea4c5; font-size: 12px; margin-top: 13px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: #8497b5; font-size: 12px; text-align: center; }
+    @media (max-width: 700px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; left: 5%; right: 5%; top: 66px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: #09152b; flex-direction: column; align-items: flex-start; gap: 13px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 42px 0 35px; min-height: auto; }
+      .hero-card { border-radius: 21px; }
+      .grid, .skills-grid { grid-template-columns: 1fr; }
+      section { padding: 45px 0; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home"><span class="brand-mark"><span>JW</span></span> Jawad Wahab</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-card">
+        <div class="eyebrow">● Learning · Building · Exploring</div>
+        <p class="hello">Hello, I'm</p>
+        <h1><span class="gradient">Jawad Wahab.</span></h1>
+        <p class="role">BS Information Technology Student <span>| Aspiring IT Professional</span></p>
+        <p class="intro">I'm an Information Technology student interested in web development, networking and cybersecurity. I enjoy learning new technologies, building my skills and exploring how digital systems work. I'm currently studying CCNA and strengthening my foundation in computer networks.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#skills">Explore my skills ↗</a>
+          <a class="btn btn-secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="section-kicker">A little about me</div>
+      <h2>Curiosity today. <span class="gradient">Skills for tomorrow.</span></h2>
+      <p class="section-desc">I'm currently studying BS Information Technology and building my knowledge in web technologies, computer networking and cybersecurity. I believe in learning step by step and improving through practice.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">⌘</div><h3>My focus</h3><p>Developing practical skills in front-end web development, networking fundamentals and cybersecurity concepts.</p></article>
+        <article class="card"><div class="icon">✦</div><h3>My approach</h3><p>Learn the concept, practise it, explore how it works and keep improving through hands-on learning.</p></article>
+      </div>
+    </section>
+
+    <section class="container" id="skills">
+      <div class="section-kicker">What I'm learning</div>
+      <h2>Skills & <span class="gradient">technologies.</span></h2>
+      <p class="section-desc">Technologies I have studied and areas I am currently developing.</p>
+      <div class="skills-grid">
+        <div class="skill"><strong>🌐 HTML</strong><small>Web page structure</small></div>
+        <div class="skill"><strong>🎨 CSS</strong><small>Styling and responsive layouts</small></div>
+        <div class="skill"><strong>⚡ JavaScript</strong><small>Programming and interactivity</small></div>
+        <div class="skill"><strong>⚛️ React</strong><small>Front-end library</small></div>
+        <div class="skill"><strong>🌍 Networking</strong><small>Currently studying CCNA</small></div>
+        <div class="skill"><strong>🛡️ Cybersecurity</strong><small>Area of interest and exploration</small></div>
+      </div>
+    </section>
+
+    <section class="container" id="education">
+      <div class="section-kicker">My learning journey</div>
+      <h2>Education.</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Bachelor of Science in Information Technology</h3>
+          <div class="meta">BS Information Technology · 5th Semester</div>
+          <p>Currently pursuing my degree and developing knowledge of information technology and computing.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>FSc Pre-Medical</h3>
+          <div class="meta">Intermediate Education</div>
+          <p>Completed my FSc with a Pre-Medical background before pursuing Information Technology.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="interests">
+      <div class="section-kicker">Beyond the basics</div>
+      <h2>Areas I'm <span class="gradient">exploring.</span></h2>
+      <p class="section-desc">These are the fields I am especially interested in developing further.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">🌐</div><h3>Networking & CCNA</h3><p>Learning networking fundamentals, IP addressing, network devices and routing and switching concepts through CCNA study.</p><div class="chips"><span class="chip">Networking</span><span class="chip">CCNA</span><span class="chip">IP Addressing</span></div></article>
+        <article class="card"><div class="icon">🛡️</div><h3>Cybersecurity</h3><p>Interested in understanding digital threats, security fundamentals and ways to help protect systems and information.</p><div class="chips"><span class="chip">Security Basics</span><span class="chip">Cyber Awareness</span></div></article>
+        <article class="card"><div class="icon">💻</div><h3>Web Development</h3><p>Building on my knowledge of HTML, CSS, JavaScript and React to create useful, user-friendly web experiences.</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React</span></div></article>
+        <article class="card"><div class="icon">🚀</div><h3>Continuous Learning</h3><p>Exploring new tools and technologies, practising regularly and turning what I learn into practical work.</p><div class="chips"><span class="chip">Practice</span><span class="chip">Growth</span></div></article>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="contact-card">
+        <div class="section-kicker">Let's connect</div>
+        <h2>Have an opportunity or idea?</h2>
+        <p>I'm always interested in learning, connecting with people in technology and exploring opportunities to grow in IT.</p>
+        <div class="actions" style="justify-content:center; margin-top:22px;">
+          <a class="btn btn-primary" href="mailto:jawadwahab87@gmail.com">✉ Email me</a>
+          <a class="btn btn-secondary" href="tel:+923416572036">☎ 0341 6572036</a>
+        </div>
+        <div class="contact-note">Email: jawadwahab87@gmail.com · Phone: 0341 6572036</div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Jawad Wahab · Personal Portfolio</div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
